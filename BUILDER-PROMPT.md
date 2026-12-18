@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja for GoogleTest and Catch2; doctest is a single header; AFL++ is make-based and needs an LLVM/Clang toolchain provisioned for its instrumentation modes.
+
+## Build order (against the pinned references)
+1. `libs/googletest` and `libs/catch2` (CMake installs). 2. `libs/doctest` — header, verify via its examples. 3. `libs/aflplusplus` last (`make distrib` or the targeted modes), against the provisioned LLVM.
+
+## Entry points
+GoogleTest/Catch2: `cmake -S . -B build -G Ninja && ninja -C build`. AFL++: its Makefile flow with `LLVM_CONFIG` pointed at the provisioned toolchain.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each framework's own suite green. 3. Seeded-bug check: a small sample program with a known planted defect — every framework must catch it in a test, and AFL++ must find it in a bounded fuzz run (minutes, fixed seed corpus). A framework that passes everything including the planted bug has failed verification.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
