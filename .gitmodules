@@ -1,0 +1,12 @@
+[submodule "libs/googletest"]
+	path = libs/googletest
+	url = https://github.com/google/googletest.git
+[submodule "libs/catch2"]
+	path = libs/catch2
+	url = https://github.com/catchorg/Catch2.git
+[submodule "libs/doctest"]
+	path = libs/doctest
+	url = https://github.com/doctest/doctest.git
+[submodule "libs/aflplusplus"]
+	path = libs/aflplusplus
+	url = https://github.com/AFLplusplus/AFLplusplus.git
